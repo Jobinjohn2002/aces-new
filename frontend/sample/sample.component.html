@@ -1,0 +1,96 @@
+<style type="text/css">
+  .modalBackground {
+    background-color: Black;
+    filter: alpha(opacity=80);
+    opacity: 0.8;
+    z-index: 10000;
+  }
+</style>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>ID</th>
+      <th>ProductName</th>
+      <th>ProductPrice</th>
+      <th>
+        <table>
+          <tr>
+            <td colspan="1">
+              <label id="lblCARRIER">CARRIER</label>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <input type="text" id="tbxCARRIER" class="text" [(ngModel)]="carrierSearchTerm" />
+            </td>
+            <td>
+              <button class="btn" (click)="searchCarrier()">Go</button>
+            </td>
+          </tr>
+        </table>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of products">
+      <td>
+        <button (click)="openModal(item)">
+          <img src="assets/Images/addtocart.gif" align="absMiddle" />
+        </button>
+      </td>
+      <td>{{ item.productID }}</td>
+      <td>{{ item.productName }}</td>
+      <td>{{ item.productPrice | currency }}</td>
+      <td>{{ item.carrier }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="modal" *ngIf="showModal">
+  <div class="modal-content">
+    <span class="close" (click)="closeModal()">&times;</span>
+    <label id="lblQuantity" style="color: white">Quantity:</label>
+    <input type="text" id="txtQuantity" [(ngModel)]="quantity" />
+    <button (click)="addToCart()">Add to Cart</button>
+    <button (click)="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<div class="popup" *ngIf="showPopup">
+  <div class="popup-content">
+    <button (click)="closePopup()" style="display: none" #closePopupButton></button>
+    <div class="header1">
+      <table>
+        <tr>
+          <td>Item</td>
+          <td>
+            <label id="lblItem">{{ selectedItem?.productName }}</label>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="1">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vendor Number</th>
+                  <th>Vendor Name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let vendor of vendorDetails">
+                  <td>{{ vendor.po_Supplier_No }}</td>
+                  <td>{{ vendor.po_Supplier }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div>
+      <button class="btn" (click)="closePopup()">Close</button>
+    </div>
+  </div>
+</div>
